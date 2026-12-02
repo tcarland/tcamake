@@ -124,7 +124,7 @@ else
     TRINOCPP_HOME = /usr
     INCLUDES     += -I$(TRINOCPP_HOME)/include/trino-cpp
 endif
-    LFLAGS       += -L$(TRINO_CPP_HOME)/lib
+    LFLAGS       += -L$(TRINOCPP_HOME)/lib
     LIBS         += -ltrinoquery
 endif
 
@@ -172,7 +172,6 @@ endif
     LIBS        += -lrdkafka++ -lrdkafka -lsasl2 -lzstd
     MACROS      += -DRDKAFKA
 endif
-
 
 ifdef NEED_LIBPQXX
     LIBS   += -lpqxx -lpq
@@ -248,19 +247,47 @@ ifdef NEED_OPENSSL_STATIC
 endif
 
 ifdef NEED_LIBCURL_INCLUDE
-	INCLUDES += $(shell pkg-config --cflags libcurl)
+    INCLUDES += $(shell pkg-config --cflags libcurl)
 endif
 
 ifdef NEED_LIBCURL
-	LIBS += -lcurl
+    LIBS += -lcurl
 endif
 
-ifdef NEED_ZLIB_INCLUDE
-    INCLUDES += -I/usr/include/zlib
+ifdef NEED_PCRE2
+    LIBS += -lpcre2-8
+endif
+
+ifdef NEED_SQLITE3
+    INCLUDES += $(shell pkg-config --cflags sqlite3)
+    LIBS     += $(shell pkg-config --libs sqlite3)
+    CFLAGS   += -DUSE_SQLITE3
+endif
+
+ifdef NEED_SYSTEMD
+    INCLUDES += $(shell pkg-config --cflags libsystemd)
+    LIBS     += $(shell pkg-config --libs libsystemd)
+    CFLAGS   += -DUSE_SYSTEMD
+endif
+
+ifdef NEED_YAML
+    LIBS += -lyaml
 endif
 
 ifdef NEED_ZLIB
     LIBS += -lz
+endif
+
+ifdef NEED_ZSTD
+    LIBS += -lzstd
+endif
+
+ifdef NEED_BZIP2
+    LIBS += -lbz2
+endif
+
+ifdef NEED_LZMA
+    LIBS += -llzma
 endif
 
 ifdef NEED_LZ4
