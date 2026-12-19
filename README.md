@@ -2,7 +2,7 @@ tcamake
 =======
 
 Author  Timothy C. Arland <tcarland at gmail dot com>  
-Version v26.12.02
+Version v26.12.20
 
 ## Overview:
 

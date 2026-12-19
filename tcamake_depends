@@ -104,6 +104,23 @@ endif
 endif
 
 
+# trino-cpp is a static library that needs tcajson and libcurl. This block
+# must stay above NEED_TCAJSON so -ltrino-query precedes -ltcajson.
+ifdef NEED_TRINOCPP
+ifdef TCAMAKE_PROJECT
+    TRINOCPP_HOME = $(TCAMAKE_PROJECT)/trino-cpp
+    INCLUDES     += -I$(TRINOCPP_HOME)/include
+    LFLAGS       += -L$(TRINOCPP_HOME)/build/lib
+else
+    TRINOCPP_HOME = /usr
+    INCLUDES     += -I$(TRINOCPP_HOME)/include/trinoquery
+endif
+    LFLAGS       += -L$(TRINOCPP_HOME)/lib
+    LIBS         += -ltrino-query
+    NEED_TCAJSON  = 1
+    NEED_LIBCURL  = 1
+endif
+
 ifdef NEED_TCAJSON
 ifdef TCAMAKE_PROJECT
     TCAJSON_HOME = $(TCAMAKE_PROJECT)/tcajson
@@ -116,17 +133,6 @@ endif
     LIBS    += -ltcajson
 endif
 
-ifdef NEED_TRINOCPP
-ifdef TCAMAKE_PROJECT
-    TRINOCPP_HOME = $(TCAMAKE_PROJECT)/trino-cpp
-    INCLUDES     += -I$(TRINOCPP_HOME)/include
-else
-    TRINOCPP_HOME = /usr
-    INCLUDES     += -I$(TRINOCPP_HOME)/include/trino-cpp
-endif
-    LFLAGS       += -L$(TRINOCPP_HOME)/lib
-    LIBS         += -ltrinoquery
-endif
 
 #-------------------------------------------------------------------------
 # tnms libs
