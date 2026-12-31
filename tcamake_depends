@@ -305,6 +305,11 @@ ifdef NEED_TAGLIB
     LIBS     += $(shell pkg-config --libs taglib)
 endif
 
+ifdef NEED_LIBMAGIC
+    INCLUDES += $(shell pkg-config --cflags libmagic)
+    LIBS += $(shell pkg-config --libs libmagic)
+endif
+
 #-------------------------------------------------------------------------
 ## Do not edit below this line
 ifndef TCAMAKE_AUTODEPEND
